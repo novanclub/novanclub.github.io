@@ -287,6 +287,10 @@ footer{padding-bottom:90px;text-align:center;border-top:1px solid #c9a45c33;marg
 
 <dialog id="lb"><img id="li" alt=""><p id="lc"></p><div><button type="button" id="lp">قبلی</button><button type="button" id="lx">بستن</button><button type="button" id="ln">بعدی</button></div></dialog>
 <script>
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+addEventListener('load',()=>setTimeout(()=>{if(!location.hash)scrollTo({top:0,behavior:'instant'})},0));
+
 const $=id=>document.getElementById(id);
 const btns=[...document.querySelectorAll('[data-n]')];
 function load(n){
