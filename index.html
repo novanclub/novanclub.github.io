@@ -251,6 +251,7 @@ footer{padding-bottom:90px;text-align:center;border-top:1px solid #c9a45c33;marg
 <h2 id="join">ثبت‌نام آنلاین</h2>
 <form id="reg">
 <label>نام و نام خانوادگی<input id="rn" autocomplete="name" required></label>
+<label>کد ملی<input id="rc" inputmode="numeric" dir="ltr" maxlength="10" pattern="[0-9۰-۹]{10}" title="کد ملی ۱۰ رقم است" autocomplete="off" required></label>
 <label>شمارهٔ موبایل<input id="rt" type="tel" inputmode="tel" dir="ltr" required></label>
 <label>دوره<select id="rp"><option>۸ جلسه، صبح (۷ تا ۱۵)</option><option>۱۲ جلسه، صبح (۷ تا ۱۵)</option><option>۱۶ جلسه، صبح (۷ تا ۱۵)</option><option>۲۰ جلسه، صبح (۷ تا ۱۵)</option><option>۲۴ جلسه، صبح (۷ تا ۱۵)</option><option>۲۶ جلسه، صبح (۷ تا ۱۵)</option><option>۸ جلسه، تمام‌وقت (۷ تا ۲۳)</option><option>۱۲ جلسه، تمام‌وقت (۷ تا ۲۳)</option><option>۱۶ جلسه، تمام‌وقت (۷ تا ۲۳)</option><option>۲۰ جلسه، تمام‌وقت (۷ تا ۲۳)</option><option>۲۴ جلسه، تمام‌وقت (۷ تا ۲۳)</option><option>۲۶ جلسه، تمام‌وقت (۷ تا ۲۳)</option><option>برنز، ۳۶ جلسه (۱۲۰ روزه)</option><option>نقره‌ای، ۴۸ جلسه (۱۲۰ روزه)</option><option>طلایی، ۷۲ جلسه (۱۲۰ روزه)</option></select></label>
 <button class="btn">ثبت‌نام در تلگرام</button>
@@ -350,7 +351,7 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.
 
 $('reg').onsubmit=e=>{
   e.preventDefault();
-  const t=`درخواست ثبت‌نام باشگاه نوان\nنام: ${$('rn').value.trim()}\nموبایل: ${$('rt').value.trim()}\nدوره: ${$('rp').value}`;
+  const t=`درخواست ثبت‌نام باشگاه نوان\nنام: ${$('rn').value.trim()}\nکد ملی: ${$('rc').value.trim()}\nموبایل: ${$('rt').value.trim()}\nدوره: ${$('rp').value}`;
   location.href='https://t.me/Novangym?text='+encodeURIComponent(t);
 };
 document.querySelector('.calc a').addEventListener('click',()=>{$('rp').selectedIndex=(tm==='full'?6:0)+ +$('rg').value});
